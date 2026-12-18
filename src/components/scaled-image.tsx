@@ -14,6 +14,7 @@ export function ScaledImage({
   height,
   naturalHeight,
   naturalWidth,
+  alt,
   ...props
 }: ScaledImageProps) {
   const { newHeight, newWidth } = useMemo(() => {
@@ -43,5 +44,5 @@ export function ScaledImage({
     throw new Error('One of `height` or `width` should be provided')
   }, [height, naturalHeight, naturalWidth, width])
 
-  return <Image width={newWidth} height={newHeight} {...props} />
+  return <Image alt={alt} width={newWidth} height={newHeight} {...props} />
 }

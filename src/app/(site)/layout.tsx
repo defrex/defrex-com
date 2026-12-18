@@ -1,85 +1,74 @@
-import { BackgroundGradient } from '@/components/background-gradient/background-gradient'
-import { Inline } from '@/components/inline'
-import { Stack } from '@/components/stack'
-import { Text } from '@/components/text/text'
-import { cn } from '@/lib/utils/cn'
-import Link from 'next/link'
-import type React from 'react'
+import { postDetailsPath } from '@/app/(site)/posts/[slug]/path'
+import { Hall } from '@/components/hall/hall'
+import { postList } from '@/lib/post-list'
+
+const projects = [
+  {
+    title: 'Autobuild',
+    href: 'https://autobuild.run/',
+    year: 2026,
+    description: 'Coding agents for your backlog',
+  },
+  {
+    title: 'Vizier',
+    href: 'https://vizier.so/',
+    year: 2025,
+    description: 'AI agents for business analytics',
+  },
+  {
+    title: 'Abiogenesis.fun',
+    href: 'https://abiogenesis.fun/',
+    year: 2024,
+    description: 'Simulate the emergence of life',
+  },
+  {
+    title: 'Spendwell',
+    href: 'https://spendwell.defrex.com/',
+    year: 2025,
+    description: 'Track spending and subscriptions',
+  },
+  {
+    title: 'Dicetribution',
+    href: 'https://dicestribution.com/',
+    year: 2024,
+    description: 'Calculate dice roll odds',
+  },
+  {
+    title: 'Neuroevolution',
+    href: 'https://neuroevolution.defrex.com/',
+    year: 2022,
+    description: 'Watch neural networks evolve',
+  },
+]
+
+const postDescriptions: Record<string, string> = {
+  'burn-damage': 'How burn damage stacks',
+  'first-know-all-you-believe-is-wrong': 'The limits of certainty',
+  'free-will': 'Free will and the sense of self',
+  'maxwells-demon-is-you': 'The energy cost of thought',
+  normativity: 'How groups think as one',
+}
 
 export default function SiteLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const articles = postList().map(({ slug, title, date }) => ({
+    id: slug,
+    title,
+    year: date.getUTCFullYear(),
+    description: postDescriptions[slug] ?? '',
+    href: postDetailsPath(slug),
+  }))
+  const items = [
+    ...articles,
+    ...projects.map((project) => ({ ...project, id: project.title })),
+  ]
   return (
-    <BackgroundGradient>
-      <div
-        className={cn(
-          'flex',
-          'flex-col',
-          'items-center',
-          'min-h-full',
-          'min-w-full',
-          'justify-start',
-          'sm:justify-center',
-        )}
-      >
-        <Stack
-          gap={12}
-          className={cn(
-            'container',
-            'mx-auto',
-            'max-w-[65ch]',
-            'bg-zinc-900/30',
-            'rounded-lg',
-            'shadow-lg',
-            'shadow-violet-800/30',
-            'p-8',
-            'my-0',
-            'sm:my-8',
-            'sm:min-h-fit',
-          )}
-        >
-          <header>
-            <div
-              className={cn(
-                'flex',
-                'flex-col',
-                'gap-2',
-                'sm:flex-row',
-                'sm:items-start',
-                'sm:justify-between',
-              )}
-            >
-              <Link
-                href="/"
-                className="text-zinc-100 transition-colors
-                  hover:text-violet-300"
-              >
-                <Text as="h1" value="Aron Jones" size="xl" color="inherit" />
-              </Link>
-
-              <Inline className="gap-2 sm:gap-4">
-                <a
-                  href="https://github.com/defrex"
-                  className="text-violet-300 transition-colors
-                    hover:text-violet-400"
-                >
-                  <Text value="GitHub" color="inherit" />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/aronjones/"
-                  className="text-violet-300 transition-colors
-                    hover:text-violet-400"
-                >
-                  <Text value="LinkedIn" color="inherit" />
-                </a>
-              </Inline>
-            </div>
-          </header>
-          {children}
-        </Stack>
-      </div>
-    </BackgroundGradient>
+    <>
+      <Hall items={items} />
+      {children}
+    </>
   )
 }

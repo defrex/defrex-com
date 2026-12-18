@@ -1,0 +1,13 @@
+Orion Nebula — Nancy Grace Roman Space Telescope, Wide Field Instrument
+https://science.nasa.gov/asset/roman/orion-nebula/
+
+Image: NASA, STScI, Caltech/IPAC
+Image processing: Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC),
+Alyssa Pagan (STScI), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC).
+
+The two WebP files are resized versions of a 10496 × 5904 crop at (1900, 4900)
+from the 13830 × 14461 NASA 25% rendition:
+https://assets.science.nasa.gov/content/dam/science/missions/rst/releases/2026/12/STScI-01M912197P56F57W76FA1F75HH.jpg/jcr:content/renditions/25-Res.jpg
+
+NASA media usage guidelines
+https://www.nasa.gov/nasa-brand-center/images-and-media/

@@ -1,0 +1,461 @@
+.hall,
+.room {
+  background: #080815;
+  color: #faf6ff;
+  font:
+    14px Inter,
+    sans-serif;
+}
+.hall {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+.hall canvas,
+.heavens,
+.shade,
+.room .chamber::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.heavens {
+  opacity: 0.62;
+  background: url(/hall/orion-2560.webp) center/cover no-repeat;
+}
+@media (min-resolution: 1.25dppx), (min-width: 1800px), (min-height: 1120px) {
+  .heavens {
+    background-image: url(/hall/orion-5120.webp);
+  }
+}
+.skyCredit {
+  position: absolute;
+  bottom: 3vh;
+  right: 3vw;
+  font-size: 11px;
+  color: #d1d2de;
+  text-shadow: 0 1px 4px black;
+  transition:
+    color 0.2s,
+    opacity 0.35s;
+}
+.skyCredit:hover {
+  color: #ffe1a5;
+  text-decoration: underline;
+}
+.hall[data-entering='true'] .skyCredit {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (max-width: 1050px) {
+  .skyCredit {
+    right: 0;
+    width: 100%;
+    bottom: 4px;
+    text-align: center;
+    font-size: 10px;
+  }
+}
+.shade,
+.room .chamber::after {
+  pointer-events: none;
+  background:
+    linear-gradient(#030311aa, transparent 19%, transparent 74%, #040412dc),
+    radial-gradient(ellipse, transparent 45%, #04031864);
+}
+.mast,
+.mast nav,
+.mast a,
+.hall button,
+.dirTitle,
+.filters,
+.directory a,
+.hall footer,
+.hall footer div {
+  display: flex;
+  align-items: center;
+}
+.mast,
+.dirTitle {
+  justify-content: space-between;
+}
+.mast {
+  position: relative;
+  padding: 26px 3vw;
+  z-index: 1;
+}
+.mast nav {
+  gap: 27px;
+}
+.mast a,
+.hall button {
+  gap: 9px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.mast a:hover,
+.hall button:hover {
+  color: #ffe1a5;
+}
+.mast .brand {
+  font:
+    29px Georgia,
+    serif;
+  gap: 13px;
+  letter-spacing: -0.7px;
+}
+.brand svg {
+  color: #ffdb98;
+}
+.hall button svg {
+  width: 18px;
+  stroke-width: 1.6;
+}
+.mast button {
+  padding-left: 4px;
+}
+.directory,
+.showDir,
+.hall footer {
+  position: absolute;
+  background: #08091680;
+  text-shadow: 0 1px 4px #000a;
+  backdrop-filter: blur(12px);
+}
+.directory,
+.showDir {
+  left: 3vw;
+}
+.directory {
+  width: clamp(310px, 25vw, 390px);
+  top: 49%;
+  transform: translateY(-50%);
+  max-height: calc(100% - 196px);
+  padding: 22px 14px 14px;
+  display: flex;
+  flex-direction: column;
+}
+.directory nav {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff35 transparent;
+}
+.dirTitle,
+.filters {
+  margin: 0 10px;
+}
+.dirTitle h1 {
+  font:
+    27px Georgia,
+    serif;
+}
+.dirTitle button {
+  color: #ccc9df;
+  padding: 4px;
+}
+.filters {
+  position: relative;
+  margin-bottom: 9px;
+}
+.filters button {
+  width: 33.333%;
+  justify-content: center;
+  padding: 17px 1px 12px;
+  color: #d6d3e2;
+  font-size: 13px;
+}
+.filters button[aria-pressed='true'] {
+  color: #ffda9a;
+}
+.directory a {
+  display: grid;
+  grid-template-columns: 19px minmax(0, 1fr) auto;
+  gap: 3px 11px;
+  padding: 10px;
+  line-height: 1.45;
+}
+.directory a small {
+  grid-column: 2 / -1;
+  font-size: 12px;
+  color: #cdcbdc;
+  line-height: 1.45;
+}
+.directory a span + svg {
+  margin-left: auto;
+  color: #c5c2d6;
+}
+.directory a:hover,
+.directory a[data-active='true'] {
+  background: #d6cbff1a;
+}
+.showDir {
+  top: 100px;
+  padding: 12px 18px;
+}
+.hall footer {
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 12px 20px;
+  gap: 24px;
+  font-size: 13px;
+  color: #dad8e7;
+}
+.hall footer div {
+  gap: 4px;
+}
+.hall kbd {
+  display: grid;
+  place-content: center;
+  font:
+    12px Inter,
+    sans-serif;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  background: #ffffff17;
+  color: white;
+}
+.hall kbd:last-child {
+  margin-right: 5px;
+}
+.hall footer button {
+  padding-left: 0;
+}
+.hall[data-entering='true'] :is(header, aside, footer, button) {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+.hall[aria-hidden='true'] {
+  visibility: hidden;
+}
+.hall :is(header, footer) {
+  transition: opacity 0.35s;
+}
+.room {
+  position: relative;
+  min-height: 100vh;
+  padding-bottom: 60px;
+  isolation: isolate;
+  font-size: 16px;
+}
+.chamber {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--art) center/cover;
+}
+.room .chamber::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.room article {
+  margin: auto;
+  max-width: 740px;
+  background: #090918cd;
+  backdrop-filter: blur(14px);
+  padding: 44px 50px;
+}
+.room article > svg {
+  margin-bottom: 18px;
+}
+.room h1 {
+  font:
+    clamp(32px, 4vw, 46px) / 1.14 Georgia,
+    serif;
+}
+.room .prose {
+  color: #e2deed;
+  line-height: 1.85;
+}
+.room .prose a {
+  color: var(--light);
+}
+@media (max-height: 800px) {
+  .directory a {
+    padding-block: 8px;
+  }
+  .directory {
+    max-height: calc(100% - 166px);
+    padding-top: 15px;
+  }
+  .mast {
+    padding-block: 18px;
+  }
+  .hall footer {
+    bottom: 21px;
+  }
+}
+@media (max-width: 760px) {
+  .mast {
+    padding: 18px;
+  }
+  .mast .brand {
+    font-size: 22px;
+    gap: 8px;
+  }
+  .mast nav {
+    gap: 16px;
+  }
+  .mast a span,
+  .hall footer div {
+    display: none;
+  }
+  .mast button {
+    padding-left: 14px;
+  }
+  .directory {
+    width: 94%;
+    top: 49%;
+    max-height: calc(100% - 152px);
+  }
+  .showDir {
+    top: auto;
+    bottom: 24px;
+    left: 18px;
+  }
+  .hall footer {
+    bottom: 24px;
+    left: auto;
+    right: 18px;
+    transform: none;
+  }
+  .hall footer button {
+    padding: 0;
+  }
+  .room article {
+    padding: 26px 20px;
+    margin: 20px 10px;
+  }
+  .room .mast {
+    font-size: 13px;
+  }
+  .room article {
+    background: #090918c2;
+  }
+}
+.room .mast {
+  background: linear-gradient(#07071af5, transparent);
+  text-shadow: 0 1px 4px #000;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .room article,
+  .room .mast {
+    animation: arrive 0.5s both;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.filters::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 33.333%;
+  height: 2px;
+  background: #ffda9a;
+  transition: transform 0.34s cubic-bezier(0.22, 0.75, 0.22, 1);
+}
+.filters[data-filter='Articles']::after {
+  transform: translateX(100%);
+}
+.filters[data-filter='Projects']::after {
+  transform: translateX(200%);
+}
+.entry {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 0.34s ease,
+    visibility 0.34s,
+    opacity 0.24s ease,
+    translate 0.32s ease;
+}
+.entry > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.entry[inert] {
+  visibility: hidden;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  translate: -10px 0;
+}
+.directory a {
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.directory a:focus-visible {
+  outline-offset: -2px;
+  outline: 2px solid #ffda9a;
+}
+.directory a svg,
+.mast svg,
+.hall button svg {
+  transition:
+    transform 0.25s,
+    opacity 0.25s;
+}
+.directory a:is(:hover, :focus-visible) svg:first-child {
+  transform: scale(1.12);
+}
+.directory a:is(:hover, :focus-visible) span + svg {
+  transform: translate(2px, -2px);
+}
+.hall footer button:hover svg,
+.brand:hover svg {
+  transform: rotate(35deg);
+}
+.room .mast a:last-child:hover svg,
+.dirTitle button:hover svg {
+  transform: translateX(-3px);
+}
+.hall button:active svg {
+  transform: scale(0.86);
+}
+.hall .directory,
+.hall .showDir {
+  transition:
+    opacity 0.26s,
+    translate 0.38s cubic-bezier(0.22, 0.75, 0.22, 1),
+    scale 0.38s,
+    visibility 0s,
+    color 0.2s;
+}
+.hall .directory[inert],
+.hall .showDir[inert] {
+  transition-delay: 0s, 0s, 0s, 0.38s, 0s;
+  visibility: hidden;
+  opacity: 0;
+  translate: -32px 0;
+  scale: 0.96;
+  pointer-events: none;
+}
+.hall .screenIcon {
+  display: grid;
+}
+.screenIcon svg {
+  grid-area: 1/1;
+}
+.screenIcon[data-full='true'] svg:last-child,
+.screenIcon[data-full='false'] svg:first-child {
+  transform: rotate(60deg) scale(0.5);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hall *,
+  .hall *::after,
+  .room .mast * {
+    transition: none !important;
+  }
+}

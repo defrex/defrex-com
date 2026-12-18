@@ -1,3 +1,4 @@
+import { Room } from '@/components/hall/hall'
 import { Markdown } from '@/components/markdown-renderer'
 import { Stack } from '@/components/stack'
 import { Text } from '@/components/text/text'
@@ -20,7 +21,7 @@ export default async function PostDetailsPage({ params }: PostDetailsPageProps) 
   }
 
   return (
-    <div className="container mx-auto max-w-[65ch]">
+    <Room slug={slug}>
       <Stack gap={8}>
         <Stack gap={4}>
           <Text as="h1" value={post.title} size="xxl" bold="strong" />
@@ -29,7 +30,7 @@ export default async function PostDetailsPage({ params }: PostDetailsPageProps) 
 
         <Markdown content={post.content} />
       </Stack>
-    </div>
+    </Room>
   )
 }
 
