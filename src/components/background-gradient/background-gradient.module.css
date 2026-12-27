@@ -208,3 +208,13 @@
 .meshAnimation {
   animation: float calc(1.5 * 5s) linear infinite;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .floatAnimation,
+  .floatReverseAnimation,
+  .pulseAnimation,
+  .fastFloat,
+  .meshAnimation {
+    animation: none;
+  }
+}

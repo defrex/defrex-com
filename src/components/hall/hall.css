@@ -1,3 +1,7 @@
+/* Until hydration swaps in the chosen design, hide this one. */
+html[data-design]:not([data-design='hallway']) :is(.hall, .room) {
+  display: none;
+}
 .hall,
 .room {
   background: #080815;
@@ -83,6 +87,8 @@
 .mast {
   position: relative;
   padding: 26px 3vw;
+  /* Clear the design picker. */
+  padding-right: calc(3vw + 116px);
   z-index: 1;
 }
 .mast nav {
@@ -111,9 +117,6 @@
 .hall button svg {
   width: 18px;
   stroke-width: 1.6;
-}
-.mast button {
-  padding-left: 4px;
 }
 .directory,
 .showDir,
@@ -294,6 +297,7 @@
 @media (max-width: 760px) {
   .mast {
     padding: 18px;
+    padding-right: 124px;
   }
   .mast .brand {
     font-size: 22px;
@@ -305,9 +309,6 @@
   .mast a span,
   .hall footer div {
     display: none;
-  }
-  .mast button {
-    padding-left: 14px;
   }
   .directory {
     width: 94%;
@@ -440,17 +441,6 @@
   translate: -32px 0;
   scale: 0.96;
   pointer-events: none;
-}
-.hall .screenIcon {
-  display: grid;
-}
-.screenIcon svg {
-  grid-area: 1/1;
-}
-.screenIcon[data-full='true'] svg:last-child,
-.screenIcon[data-full='false'] svg:first-child {
-  transform: rotate(60deg) scale(0.5);
-  opacity: 0;
 }
 @media (prefers-reduced-motion: reduce) {
   .hall *,

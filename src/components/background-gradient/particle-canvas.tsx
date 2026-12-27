@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { memo, useEffect, useRef } from 'react'
 
 interface Particle {
   x: number
@@ -104,7 +104,17 @@ const defaultProps = {
   fpsLimit: 30,
 }
 
-export function ParticleCanvas({ className, ...props }: ParticleCanvasProps) {
+// Navigation re-renders the layout. The inner memo stops that from restarting
+// the simulation, whose effect depends on the props object. It can't be the
+// export itself: React remounts a memo that is a client component boundary.
+export function ParticleCanvas(props: ParticleCanvasProps) {
+  return <Simulation {...props} />
+}
+
+const Simulation = memo(function Simulation({
+  className,
+  ...props
+}: ParticleCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -130,8 +140,12 @@ export function ParticleCanvas({ className, ...props }: ParticleCanvasProps) {
       canvas.style.height = `${rect.height}px`
 
       initializeParticles()
+      if (reducedMotion) draw(0)
     }
 
+    const reducedMotion = matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
     const resizeObserver = new ResizeObserver(resizeCanvas)
     resizeObserver.observe(container)
 
@@ -164,7 +178,7 @@ export function ParticleCanvas({ className, ...props }: ParticleCanvasProps) {
     let lastDrawTime = 0
     let lastTime = 0
     const frameInterval = 1000 / options.fpsLimit
-    let animationFrameId: number
+    let animationFrameId = 0
 
     function animate(currentTime: number) {
       if (currentTime - lastDrawTime < frameInterval) {
@@ -173,9 +187,16 @@ export function ParticleCanvas({ className, ...props }: ParticleCanvasProps) {
       }
       lastDrawTime = currentTime
 
-      const delta = (currentTime - lastTime) / 1000
+      // The first frame, and any after a hidden tab, would otherwise be one
+      // huge step that throws every particle to the edges.
+      const delta = Math.min((currentTime - lastTime) / 1000, 0.1)
       lastTime = currentTime
 
+      draw(delta)
+      animationFrameId = requestAnimationFrame(animate)
+    }
+
+    function draw(delta: number) {
       if (!ctx || !canvas || !container) return
 
       const rect = container.getBoundingClientRect()
@@ -277,11 +298,10 @@ export function ParticleCanvas({ className, ...props }: ParticleCanvasProps) {
           .padStart(2, '0')}`
         ctx.fill()
       }
-
-      animationFrameId = requestAnimationFrame(animate)
     }
 
-    animate(0)
+    // Reduced motion gets a still frame, drawn on each resize.
+    if (!reducedMotion) animate(0)
 
     return () => {
       resizeObserver.disconnect()
@@ -310,4 +330,4 @@ export function ParticleCanvas({ className, ...props }: ParticleCanvasProps) {
       />
     </div>
   )
-}
+})

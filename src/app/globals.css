@@ -79,6 +79,21 @@
   body {
     @apply bg-background text-foreground;
   }
+  html[data-design='particles'] body {
+    @apply bg-violet-950;
+  }
+  html[data-design='type'] {
+    color-scheme: light;
+  }
+  html[data-design='type'] body {
+    background: #e6e9e9;
+  }
+  html[data-design='type'][data-theme='dark'] {
+    color-scheme: dark;
+  }
+  html[data-design='type'][data-theme='dark'] body {
+    background: #0e1011;
+  }
 
   @media print {
     body {

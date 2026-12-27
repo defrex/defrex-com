@@ -8,12 +8,11 @@ import {
   ArrowUpRight,
   PanelLeftClose,
   PanelLeftOpen,
-  Maximize,
-  Minimize,
   Compass,
   Orbit,
   ArrowLeft,
 } from 'lucide-react'
+import { getDesign } from '@/components/design/use-design'
 import { Entry, theme } from './themes'
 import type { SceneControls } from './scene'
 import './hall.css'
@@ -39,8 +38,6 @@ export function Hall({ items }: { items: Entry[] }) {
   const scene = useRef<SceneControls | null>(null)
   const [filter, setFilter] = useState('All')
   const [open, setOpen] = useState(true)
-  const [full, setFull] = useState(false)
-  const [canFullscreen, setCanFullscreen] = useState(false)
   const [active, setActive] = useState(-1)
   const [entering, setEntering] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -55,10 +52,10 @@ export function Hall({ items }: { items: Entry[] }) {
     scene.current?.navigate(path)
   }, [path, router])
   useEffect(() => {
+    // The static HTML holds this design, so it hydrates briefly even when the
+    // visitor chose another. Don't download the scene for that.
+    if (getDesign() !== 'hallway') return
     let cancelled = false
-    setCanFullscreen(document.fullscreenEnabled)
-    const change = () => setFull(!!document.fullscreenElement)
-    document.addEventListener('fullscreenchange', change)
     if (matchMedia('(max-width: 760px)').matches) setOpen(false)
     import('./scene')
       .then(({ createScene }) => {
@@ -86,7 +83,6 @@ export function Hall({ items }: { items: Entry[] }) {
       cancelled = true
       scene.current?.dispose()
       scene.current = null
-      document.removeEventListener('fullscreenchange', change)
     }
   }, [entries])
   function reset() {
@@ -119,21 +115,6 @@ export function Hall({ items }: { items: Entry[] }) {
             <Linkedin size={17} />
             <span>LinkedIn</span>
           </a>
-          {canFullscreen && (
-            <button
-              aria-label={full ? 'Exit fullscreen' : 'Fullscreen'}
-              onClick={() =>
-                full
-                  ? document.exitFullscreen()
-                  : document.documentElement.requestFullscreen()
-              }
-            >
-              <span className="screenIcon" data-full={full}>
-                <Minimize />
-                <Maximize />
-              </span>
-            </button>
-          )}
         </nav>
       </header>
       <aside
@@ -330,9 +311,9 @@ export function Room({
       <div className="chamber" aria-hidden />
       <header className="mast">
         <Brand />
-        <Link href="/" onClick={back}>
+        <Link href="/" onClick={back} aria-label="Back to hallway">
           <ArrowLeft size={18} />
-          Back to hallway
+          <span>Back to hallway</span>
         </Link>
       </header>
       <article>

@@ -1,0 +1,41 @@
+/* Centered on the hallway's header row at each of its sizes. Placed from the
+   left in vw because `right` would shift on pages that have a scrollbar. */
+.design-picker {
+  position: fixed;
+  z-index: 20;
+  top: 27px;
+  left: 97vw;
+  transform: translateX(-100%);
+}
+@media (max-height: 800px) {
+  .design-picker {
+    top: 19px;
+  }
+}
+@media (max-width: 760px) {
+  .design-picker {
+    top: 19px;
+    left: calc(100vw - 18px);
+  }
+}
+/* Dark on light, for the one design with a light theme. */
+html[data-theme='light'] .design-picker[data-selected='type'] {
+  background: #d3d8d8e0;
+}
+html[data-theme='light'] .design-picker[data-selected='type'] button {
+  color: #555;
+}
+html[data-theme='light'] .design-picker[data-selected='type'] button:hover {
+  color: #111;
+}
+html[data-theme='light']
+  .design-picker[data-selected='type']
+  button[aria-pressed='true'] {
+  background: #fff;
+  color: #111;
+}
+/* The static HTML has the default selected. Wait for hydration to correct it. */
+html[data-design]:not([data-design='hallway'])
+  .design-picker[data-selected='hallway'] {
+  visibility: hidden;
+}

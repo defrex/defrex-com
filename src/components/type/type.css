@@ -1,0 +1,376 @@
+/* On the root, so that the scanlines outside the page can use them too. */
+.type-root {
+  --paper: #e6e9e9;
+  --ink: #101112;
+  --red: #e3230f;
+  --muted: #d9dddd;
+  --muted-foreground: #54595a;
+  --border: #10111233;
+}
+html[data-theme='dark'] .type-root {
+  --paper: #0e1011;
+  --ink: #e3e6e5;
+  --red: #ff412b;
+  --muted: #1d2122;
+  --muted-foreground: #9ba2a3;
+  --border: #e3e6e533;
+}
+.type-design {
+  --bar: clamp(8px, 0.95vw, 16px);
+  --margin: 3vw;
+  --label-column: 19vw;
+
+  /* Shared components, such as charts and tables, read these tokens. */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --primary: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --chart-1: var(--red);
+  --color-purple-200: var(--ink);
+
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Outfit Variable', sans-serif;
+}
+.type-design ::selection {
+  background: var(--red);
+  color: var(--paper);
+}
+.type-design :focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+}
+
+/* The header shares its row with the design picker. */
+.type-design header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 32px;
+  position: absolute;
+  top: 27px;
+  left: var(--margin);
+  right: calc(var(--margin) + 126px);
+  font-weight: 500;
+  text-transform: lowercase;
+}
+.type-design header > a {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.type-design header nav {
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+}
+/* On the index, the nameplate says it. */
+.type-design:has(.type-nameplate) header > a {
+  display: none;
+}
+
+.type-design main {
+  padding: 0 var(--margin) 12vw;
+}
+/* The page itself holds this space, so that it starts at the very top. Next
+   skips scrolling up on navigation if the page's top edge is already in view. */
+.type-design main > :first-child {
+  padding-top: 84px;
+}
+
+/* Nameplate */
+.type-nameplate {
+  font-size: 21.8vw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  margin: -0.04em 0 0 -0.045em;
+}
+.type-j {
+  display: inline-block;
+  position: relative;
+  line-height: 1;
+}
+.type-dot {
+  position: absolute;
+  /* Measured from the font: centered on the stem, where the dot would be. */
+  left: 0.04em;
+  top: 0.1em;
+  width: 0.2em;
+  height: 0.2em;
+  border-radius: 50%;
+  background: var(--red);
+}
+button.type-dot {
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+button.type-dot:hover {
+  transform: scale(1.14);
+}
+button.type-dot:active {
+  transform: scale(0.92);
+}
+/* A bigger target than the dot itself, which is small on phones. */
+button.type-dot::after {
+  content: '';
+  position: absolute;
+  inset: min(0px, (100% - 44px) / 2);
+  border-radius: 50%;
+}
+.type-tagline {
+  /* Right of the j's tail. */
+  margin: -1.2vw 0 0 53.5vw;
+  font-size: clamp(1.125rem, 1.9vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  text-transform: lowercase;
+}
+
+/* Sections */
+.type-section {
+  display: grid;
+  grid-template-columns: var(--label-column) minmax(0, 1fr);
+  margin-top: clamp(48px, 6vw, 104px);
+}
+.type-label {
+  position: sticky;
+  top: 84px;
+  justify-self: start;
+  align-self: start;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  margin-left: -0.16em;
+  font-size: 9.5vw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-transform: lowercase;
+}
+.type-column {
+  border-top: var(--bar) solid;
+}
+.type-note {
+  font-size: clamp(0.9375rem, 1.2vw, 1.1875rem);
+  line-height: 1.3;
+  text-transform: lowercase;
+  text-wrap: balance;
+}
+.type-title,
+.type-headline {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+  text-wrap: balance;
+}
+
+/* Index */
+.type-list li + li {
+  border-top: 2px solid;
+}
+.type-list a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18.5vw 3em;
+  column-gap: 2vw;
+  align-items: baseline;
+  padding: 0.9vw 0 1.35vw;
+}
+.type-title {
+  font-size: clamp(2.25rem, 4.9vw, 6rem);
+  line-height: 0.96;
+}
+.type-list time {
+  text-align: right;
+  font-weight: 700;
+}
+
+/* Article */
+.type-article .type-section {
+  margin-top: 40px;
+}
+.type-article .type-note {
+  display: block;
+  padding-top: 14px;
+  font-weight: 500;
+}
+.type-headline {
+  margin: 4vw 0 0 -0.04em;
+  font-size: clamp(2.75rem, 7.4vw, 8.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+}
+.type-body {
+  margin-top: clamp(40px, 5vw, 80px);
+  max-width: 41rem;
+}
+.type-design .prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-links: var(--ink);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-code: var(--ink);
+  --tw-prose-bullets: var(--red);
+  --tw-prose-counters: var(--red);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-hr: var(--ink);
+  --tw-prose-quote-borders: var(--red);
+  max-width: none;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.type-design .prose a {
+  text-decoration: underline 2px var(--red);
+  text-underline-offset: 4px;
+}
+/* The typeface has no italic, so stress is by weight. */
+.type-design .prose em {
+  font-style: normal;
+  font-weight: 650;
+}
+.type-design .prose h3 {
+  margin-top: 2.2em;
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-transform: lowercase;
+}
+
+/* Images were drawn for a light page. */
+html[data-theme='dark'] .type-design .prose img {
+  background: #e6e9e9;
+}
+
+/* Hover lens. The lines are paper colored, so they cut through ink and leave
+   blank paper alone. They sit outside the page, which the lens warps. */
+.type-root {
+  position: relative;
+  overflow: clip;
+}
+.type-scanlines {
+  --rim: 0.3em;
+  --pitch: max(3px, round(0.05em, 1px));
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    #0000 0 calc(var(--pitch) - 1px),
+    var(--paper) 0 var(--pitch)
+  );
+  mask:
+    linear-gradient(
+        90deg,
+        #0000,
+        #000 var(--rim) calc(100% - var(--rim)),
+        #0000
+      )
+      intersect,
+    linear-gradient(#0000, #000 var(--rim) calc(100% - var(--rim)), #0000);
+}
+.type-filter {
+  position: absolute;
+}
+
+@media (max-height: 800px) {
+  .type-design header {
+    top: 19px;
+  }
+}
+@media (max-width: 760px) {
+  .type-design {
+    --margin: 18px;
+  }
+  .type-design header {
+    top: 19px;
+    right: 132px;
+  }
+  .type-nameplate {
+    font-size: 21vw;
+  }
+  .type-tagline {
+    /* Too narrow beside the j's tail, so it goes below. */
+    margin: calc(2vw + 10px) 0 0;
+  }
+  .type-section {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 56px;
+  }
+  .type-label {
+    position: static;
+    writing-mode: horizontal-tb;
+    rotate: none;
+    margin: 0 0 0 -0.05em;
+    font-size: 17vw;
+    line-height: 1.32;
+  }
+  .type-article .type-label {
+    display: none;
+  }
+  .type-list a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 6px;
+    padding: 10px 0 14px;
+  }
+  .type-title {
+    grid-column: 1 / -1;
+  }
+  .type-design .prose {
+    font-size: 1.125rem;
+  }
+}
+@media (max-width: 480px) {
+  /* The name and the links don't fit beside the picker together. */
+  .type-design header > a + nav {
+    gap: 14px;
+  }
+}
+
+/* The dot falls into place once, when the index opens. */
+@media (prefers-reduced-motion: no-preference) {
+  button.type-dot {
+    animation: type-dot 1s 0.15s both;
+  }
+}
+@keyframes type-dot {
+  0% {
+    translate: 0 -1.2em;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  42% {
+    translate: 0 0;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  50% {
+    translate: 0 0.012em;
+    scale: 1.16 0.8;
+    animation-timing-function: cubic-bezier(0.1, 0.6, 0.4, 1);
+  }
+  70% {
+    translate: 0 -0.09em;
+    scale: 0.97 1.04;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  88% {
+    translate: 0 0;
+    scale: 1.05 0.95;
+  }
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/* theme-dot.tsx animates the new page over a still copy of the old one. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
