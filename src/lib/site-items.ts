@@ -33,7 +33,7 @@ const projects: Omit<SiteItem, 'id'>[] = [
     description: 'Simulate the emergence of life',
   },
   {
-    title: 'Dicetribution',
+    title: 'Dicestribution',
     href: 'https://dicestribution.com/',
     date: new Date('2024-11-23'),
     type: 'Tool',

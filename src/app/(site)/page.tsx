@@ -5,7 +5,7 @@ import { generateDefaultMetadata } from '@/lib/utils/metadata'
 export const metadata = generateDefaultMetadata({
   title: 'Aron Jones',
   description:
-    'Personal site and blog of Aron Jones, software engineer and technologist.',
+    'Personal site and blog of Aron Jones, product engineer and generalist thinker.',
 })
 
 export default function Page() {

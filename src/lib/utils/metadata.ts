@@ -17,7 +17,7 @@ export function getBaseUrl(): string {
  */
 export function generateDefaultMetadata({
   title,
-  description = 'Personal site and blog of Aron Jones, software engineer and technologist.',
+  description = 'Personal site and blog of Aron Jones, product engineer and generalist thinker.',
   ogTitle,
   ogDescription,
   ogImage,
@@ -39,7 +39,7 @@ export function generateDefaultMetadata({
 
   // Use provided values or fallback to defaults
   const metaOgTitle =
-    ogTitle || (title === 'Aron Jones' ? 'Technologist & Natural Philosopher' : title)
+    ogTitle || (title === 'Aron Jones' ? 'Product Engineer & Generalist Thinker' : title)
   const metaOgDescription = ogDescription || description
   const metaOgImage = ogImage || `${baseUrl}/api/og?title=${encodeURIComponent(metaOgTitle)}`
 

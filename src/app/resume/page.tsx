@@ -7,7 +7,7 @@ import styles from './page.module.css'
 export const metadata = generateDefaultMetadata({
   title: 'Resume - Aron Jones',
   description:
-    'Professional experience and background of Aron Jones, software engineer and technologist.',
+    'Professional experience and background of Aron Jones, product engineer and generalist thinker.',
 })
 
 export default function ResumePage() {
