@@ -1,7 +1,5 @@
-import { Room } from '@/components/hall/hall'
 import { Markdown } from '@/components/markdown-renderer'
-import { Stack } from '@/components/stack'
-import { Text } from '@/components/text/text'
+import { TypeArticle } from '@/components/type/type-article'
 import { postDetails } from '@/lib/post-details'
 import { postList } from '@/lib/post-list'
 import { generateDefaultMetadata } from '@/lib/utils/metadata'
@@ -21,16 +19,9 @@ export default async function PostDetailsPage({ params }: PostDetailsPageProps) 
   }
 
   return (
-    <Room slug={slug}>
-      <Stack gap={8}>
-        <Stack gap={4}>
-          <Text as="h1" value={post.title} size="xxl" bold="strong" />
-          <Text as="p" value={post.date.toLocaleDateString()} color="light" />
-        </Stack>
-
-        <Markdown content={post.content} />
-      </Stack>
-    </Room>
+    <TypeArticle title={post.title} date={post.date}>
+      <Markdown content={post.content} />
+    </TypeArticle>
   )
 }
 

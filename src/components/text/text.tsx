@@ -16,7 +16,7 @@ const textVariants = cva('inline-block', {
     color: {
       inherit: '',
       light: 'text-zinc-300',
-      regular: 'text-zinc-50',
+      regular: 'text-foreground',
     },
     nowrap: {
       true: 'whitespace-nowrap',

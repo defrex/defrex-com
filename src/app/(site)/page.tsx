@@ -1,3 +1,5 @@
+import { TypeIndex } from '@/components/type/type-index'
+import { siteItems } from '@/lib/site-items'
 import { generateDefaultMetadata } from '@/lib/utils/metadata'
 
 export const metadata = generateDefaultMetadata({
@@ -6,7 +8,6 @@ export const metadata = generateDefaultMetadata({
     'Personal site and blog of Aron Jones, software engineer and technologist.',
 })
 
-// The shared layout keeps the WebGL scene alive across article navigation.
 export default function Page() {
-  return null
+  return <TypeIndex items={siteItems()} />
 }
