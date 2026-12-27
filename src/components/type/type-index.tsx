@@ -1,4 +1,3 @@
-import { ThemeDot } from '@/components/type/theme-dot'
 import { TypeName } from '@/components/type/type-name'
 import { TypeSection } from '@/components/type/type-section'
 import type { SiteItem } from '@/lib/site-items'
@@ -12,8 +11,8 @@ export function TypeIndex({ items }: { items: SiteItem[] }) {
   ]
   return (
     <div>
-      <h1 className="type-nameplate" aria-label="Aron Jones">
-        <TypeName dot={<ThemeDot />} />
+      <h1 className="type-nameplate">
+        <TypeName />
       </h1>
       <p className="type-tagline">Product engineer and generalist thinker</p>
       {sections.map(({ label, items }) => (

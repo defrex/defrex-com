@@ -37,7 +37,7 @@ The blog uses a custom markdown-based content system:
 - **UI Components**: Using shadcn/ui setup (configured in `components.json`) with Radix UI primitives
 - **Layout Components**: Stack and Inline components for consistent spacing
 - **Text Component**: Custom typography system with predefined variants
-- **Background**: Particle animation system in `/src/components/background-gradient/`
+- **Site design** (`/src/components/type/`): Type-led, dark-only layout used by every page except the resume. `type.css` holds the styles; `type-lens.tsx` warps the page around the hovered link
 
 ### Data Visualization
 Multiple charting libraries are integrated:
@@ -47,7 +47,7 @@ Multiple charting libraries are integrated:
 Custom LineChart component provides a consistent interface
 
 ### Styling System
-- Dark theme by default using zinc color palette
+- Dark theme only; base colors are in `globals.css`, the rest of the palette in `type.css`
 - CSS variables defined in globals.css for theming
 - Component-specific styles use CSS modules when needed
 - Always use `cn()` utility from `/src/lib/utils/cn.ts` for conditional classes

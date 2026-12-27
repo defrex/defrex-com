@@ -1,15 +1,10 @@
+html:has(.type-root) {
+  color-scheme: dark;
+}
 /* On the root, so that the scanlines outside the page can use them too. */
 .type-root {
-  --paper: #e6e9e9;
-  --ink: #101112;
-  --red: #e3230f;
-  --muted: #d9dddd;
-  --muted-foreground: #54595a;
-  --border: #10111233;
-}
-html[data-theme='dark'] .type-root {
-  --paper: #0e1011;
-  --ink: #e3e6e5;
+  --paper: var(--background);
+  --ink: var(--foreground);
   --red: #ff412b;
   --muted: #1d2122;
   --muted-foreground: #9ba2a3;
@@ -21,8 +16,6 @@ html[data-theme='dark'] .type-root {
   --label-column: 19vw;
 
   /* Shared components, such as charts and tables, read these tokens. */
-  --background: var(--paper);
-  --foreground: var(--ink);
   --primary: var(--ink);
   --popover: var(--paper);
   --popover-foreground: var(--ink);
@@ -43,7 +36,6 @@ html[data-theme='dark'] .type-root {
   outline-offset: 4px;
 }
 
-/* The header shares its row with the design picker. */
 .type-design header {
   display: flex;
   justify-content: space-between;
@@ -52,7 +44,7 @@ html[data-theme='dark'] .type-root {
   position: absolute;
   top: 27px;
   left: var(--margin);
-  right: calc(var(--margin) + 126px);
+  right: var(--margin);
   font-weight: 500;
   text-transform: lowercase;
 }
@@ -94,7 +86,8 @@ html[data-theme='dark'] .type-root {
   position: relative;
   line-height: 1;
 }
-.type-dot {
+.type-j::before {
+  content: '';
   position: absolute;
   /* Measured from the font: centered on the stem, where the dot would be. */
   left: 0.04em;
@@ -103,23 +96,6 @@ html[data-theme='dark'] .type-root {
   height: 0.2em;
   border-radius: 50%;
   background: var(--red);
-}
-button.type-dot {
-  cursor: pointer;
-  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-button.type-dot:hover {
-  transform: scale(1.14);
-}
-button.type-dot:active {
-  transform: scale(0.92);
-}
-/* A bigger target than the dot itself, which is small on phones. */
-button.type-dot::after {
-  content: '';
-  position: absolute;
-  inset: min(0px, (100% - 44px) / 2);
-  border-radius: 50%;
 }
 .type-tagline {
   /* Right of the j's tail. */
@@ -242,7 +218,7 @@ button.type-dot::after {
 }
 
 /* Images were drawn for a light page. */
-html[data-theme='dark'] .type-design .prose img {
+.type-design .prose img {
   background: #e6e9e9;
 }
 
@@ -289,7 +265,6 @@ html[data-theme='dark'] .type-design .prose img {
   }
   .type-design header {
     top: 19px;
-    right: 132px;
   }
   .type-nameplate {
     font-size: 21vw;
@@ -325,16 +300,9 @@ html[data-theme='dark'] .type-design .prose img {
     font-size: 1.125rem;
   }
 }
-@media (max-width: 480px) {
-  /* The name and the links don't fit beside the picker together. */
-  .type-design header > a + nav {
-    gap: 14px;
-  }
-}
-
 /* The dot falls into place once, when the index opens. */
 @media (prefers-reduced-motion: no-preference) {
-  button.type-dot {
+  .type-nameplate .type-j::before {
     animation: type-dot 1s 0.15s both;
   }
 }
@@ -366,11 +334,4 @@ html[data-theme='dark'] .type-design .prose img {
     translate: 0 0;
     scale: 1;
   }
-}
-
-/* theme-dot.tsx animates the new page over a still copy of the old one. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
 }

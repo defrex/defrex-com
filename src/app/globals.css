@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
+  --background: #0e1011;
+  --foreground: #e3e6e5;
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
@@ -78,21 +78,6 @@
   }
   body {
     @apply bg-background text-foreground;
-  }
-  html[data-design='particles'] body {
-    @apply bg-violet-950;
-  }
-  html[data-design='type'] {
-    color-scheme: light;
-  }
-  html[data-design='type'] body {
-    background: #e6e9e9;
-  }
-  html[data-design='type'][data-theme='dark'] {
-    color-scheme: dark;
-  }
-  html[data-design='type'][data-theme='dark'] body {
-    background: #0e1011;
   }
 
   @media print {
