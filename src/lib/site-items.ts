@@ -19,13 +19,6 @@ const projects: Omit<SiteItem, 'id'>[] = [
     description: 'Coding agents for your backlog',
   },
   {
-    title: 'Vizier',
-    href: 'https://vizier.so/',
-    date: new Date('2025-08-01'),
-    type: 'Tool',
-    description: 'AI agents for business analytics',
-  },
-  {
     title: 'Abiogenesis.fun',
     href: 'https://abiogenesis.fun/',
     date: new Date('2024-08-30'),
