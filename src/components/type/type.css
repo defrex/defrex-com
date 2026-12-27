@@ -53,13 +53,12 @@ html:has(.type-root) {
   font-weight: 700;
   letter-spacing: -0.04em;
 }
-.type-design header nav {
+.type-links {
   display: flex;
-  gap: 24px;
-  margin-left: auto;
+  gap: 1.2em;
 }
-/* On the index, the nameplate says it. */
-.type-design:has(.type-nameplate) header > a {
+/* The index has its own name and links. */
+.type-design:has(.type-nameplate) header {
   display: none;
 }
 
@@ -70,6 +69,9 @@ html:has(.type-root) {
    skips scrolling up on navigation if the page's top edge is already in view. */
 .type-design main > :first-child {
   padding-top: 84px;
+}
+.type-design main:has(.type-nameplate) > :first-child {
+  padding-top: 20px;
 }
 
 /* Nameplate */
@@ -97,14 +99,21 @@ html:has(.type-root) {
   border-radius: 50%;
   background: var(--red);
 }
-.type-tagline {
-  /* Right of the j's tail. */
-  margin: -1.2vw 0 0 53.5vw;
-  font-size: clamp(1.125rem, 1.9vw, 2rem);
+/* Either side of the j's tail, and set tight against it. */
+.type-intro {
+  display: grid;
+  grid-template-columns: 40.4vw auto;
+  column-gap: 13.1vw;
+  justify-content: start;
+  margin-top: -1.2vw;
+  font-size: clamp(1.0625rem, 1.9vw, 2rem);
   font-weight: 500;
   letter-spacing: -0.015em;
   line-height: 1.15;
   text-transform: lowercase;
+}
+.type-intro p {
+  justify-self: end;
 }
 
 /* Sections */
@@ -269,9 +278,18 @@ html:has(.type-root) {
   .type-nameplate {
     font-size: 21vw;
   }
-  .type-tagline {
-    /* Too narrow beside the j's tail, so it goes below. */
-    margin: calc(2vw + 10px) 0 0;
+  /* The tagline is too wide beside the tail, so it goes below. */
+  .type-intro {
+    grid-template-columns: auto;
+    row-gap: 14px;
+    margin-top: 0;
+  }
+  .type-intro p {
+    justify-self: start;
+  }
+  .type-intro .type-links {
+    order: -1;
+    margin-left: 53.5vw;
   }
   .type-section {
     grid-template-columns: minmax(0, 1fr);

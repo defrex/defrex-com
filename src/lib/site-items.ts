@@ -33,13 +33,6 @@ const projects: Omit<SiteItem, 'id'>[] = [
     description: 'Simulate the emergence of life',
   },
   {
-    title: 'Spendwell',
-    href: 'https://spendwell.defrex.com/',
-    date: new Date('2025-03-26'),
-    type: 'Tool',
-    description: 'Track spending and subscriptions',
-  },
-  {
     title: 'Dicetribution',
     href: 'https://dicestribution.com/',
     date: new Date('2024-11-23'),

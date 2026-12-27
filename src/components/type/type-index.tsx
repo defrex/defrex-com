@@ -1,3 +1,4 @@
+import { TypeLinks } from '@/components/type/type-links'
 import { TypeName } from '@/components/type/type-name'
 import { TypeSection } from '@/components/type/type-section'
 import type { SiteItem } from '@/lib/site-items'
@@ -14,7 +15,10 @@ export function TypeIndex({ items }: { items: SiteItem[] }) {
       <h1 className="type-nameplate">
         <TypeName />
       </h1>
-      <p className="type-tagline">Product engineer and generalist thinker</p>
+      <div className="type-intro">
+        <p>Product engineer and generalist thinker</p>
+        <TypeLinks />
+      </div>
       {sections.map(({ label, items }) => (
         <TypeSection key={label} label={label}>
           <ul className="type-list">
